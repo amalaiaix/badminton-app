@@ -1,44 +1,117 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Badminton Tournament App</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f4f4;
-            text-align: center;
-            margin-top: 50px;
-        }
-        .container {
-            background: white;
-            width: 500px;
-            margin: auto;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0px 0px 10px gray;
-        }
-        h1 {
-            color: #2e8b57;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        table, th, td {
-            border: 1px solid #000;
-            padding: 8px;
-        }
-        th {
-            background: #2e8b57;
-            color: white;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>🏸 Badminton Tournament Application</h1>
 
-        <h2>Upcoming Matches</h2>
+     <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Badminton Tournament App</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background-color: #f4f4f4;
+    }
+
+    header {
+        background-color: #28a745;
+        color: white;
+        text-align: center;
+        padding: 20px;
+    }
+
+    nav {
+        background-color: #333;
+        padding: 10px;
+        text-align: center;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin: 15px;
+    }
+
+    .container {
+        width: 80%;
+        margin: auto;
+        padding: 20px;
+    }
+
+    .card {
+        background: white;
+        padding: 20px;
+        margin-top: 20px;
+        border-radius: 8px;
+        box-shadow: 0px 0px 5px gray;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    table, th, td {
+        border: 1px solid #ddd;
+    }
+
+    th {
+        background-color: #28a745;
+        color: white;
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: center;
+    }
+
+    input, button {
+        padding: 10px;
+        margin: 5px;
+    }
+
+    button {
+        background-color: #28a745;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    footer {
+        text-align: center;
+        background: #333;
+        color: white;
+        padding: 15px;
+        margin-top: 30px;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏸 Badminton Tournament Management System</h1>
+</header>
+
+<nav>
+    <a href="#players">Players</a>
+    <a href="#matches">Matches</a>
+    <a href="#register">Register</a>
+</nav>
+
+<div class="container">
+
+    <div class="card" id="players">
+        <h2>Registered Players</h2>
+        <ul id="playerList">
+            <li>Annamalai</li>
+            <li>Rahul</li>
+            <li>Kumar</li>
+        </ul>
+    </div>
+
+    <div class="card" id="matches">
+        <h2>Match Schedule</h2>
 
         <table>
             <tr>
@@ -49,16 +122,48 @@
             <tr>
                 <td>Annamalai</td>
                 <td>Rahul</td>
-                <td>15-Dec-2026</td>
+                <td>10-Dec-2026</td>
             </tr>
             <tr>
                 <td>Kumar</td>
                 <td>Vijay</td>
-                <td>16-Dec-2026</td>
+                <td>11-Dec-2026</td>
             </tr>
         </table>
-
-        <h3>Welcome to the Badminton Championship!</h3>
     </div>
+
+    <div class="card" id="register">
+        <h2>Player Registration</h2>
+
+        <input type="text" id="playerName" placeholder="Enter Player Name">
+        <button onclick="registerPlayer()">Register</button>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Badminton Tournament Application</p>
+</footer>
+
+<script>
+function registerPlayer() {
+    var player = document.getElementById("playerName").value;
+
+    if(player.trim() === "") {
+        alert("Please enter player name");
+        return;
+    }
+
+    var li = document.createElement("li");
+    li.textContent = player;
+
+    document.getElementById("playerList").appendChild(li);
+
+    document.getElementById("playerName").value = "";
+
+    alert("Player Registered Successfully");
+}
+</script>
+
 </body>
 </html>
